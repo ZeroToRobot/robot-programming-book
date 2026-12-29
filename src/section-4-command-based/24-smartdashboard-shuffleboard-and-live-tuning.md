@@ -1046,7 +1046,7 @@ On the field, the dashboard has one main job: make sure the robot does what the 
 
 ### Turn tuning off
 
-Before an event, set `TUNING_MODE` to `false`, build, run the tests, and commit. With tuning off, no tunable number is published at all, so nothing typed into a dashboard, by anyone, can change a gain during a match, and the robot runs exactly the numbers that your tests checked and your commit recorded. The `Tuning Mode` box on the Driver tab is no longer lit. Check it in the queue, next to the chooser. Chapter 40's competition-day checklist includes this switch, along with tagging the release that goes on the robot.
+Before an event, set `TUNING_MODE` to `false`, build, run the tests, and commit. With tuning off, no tunable number is published at all, so nothing typed into a dashboard, by anyone, can change a gain during a match, and the robot runs exactly the numbers that your tests checked and your commit recorded. The `Tuning Mode` box on the Driver tab is no longer lit. Check it in the queue, next to the chooser. Put this switch on your team's list of things to do before an event, along with tagging the release that goes on the robot (Chapter 26 shows you how).
 
 ### On the Mini Swerve
 

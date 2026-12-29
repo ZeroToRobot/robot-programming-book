@@ -176,7 +176,7 @@ A good programmer asks these questions proactively. A great programmer documents
 
 ### Competition Day
 
-Here's something no one tells new programmers: at competitions, you are often the last person to work on the robot before it goes on the field. The drive team is psyching up. The mechanical team has stepped back. The programmer is checking the Driver Station, confirming the right autonomous routine is selected, and making sure the code on the robot is the version that was tested. If something must change, a good team has a rule for that too: a small fix, tested in the pits, and committed so everyone knows what's on the robot. Chapter 40 builds that checklist.
+Here's something no one tells new programmers: at competitions, you are often the last person to work on the robot before it goes on the field. The drive team is psyching up. The mechanical team has stepped back. The programmer is checking the Driver Station, confirming the right autonomous routine is selected, and making sure the code on the robot is the version that was tested. If something must change, a good team has a rule for that too: a small fix, tested in the pits, and committed so everyone knows what's on the robot.
 
 This is not a comfortable feeling the first time. It gets better with practice, process, and good tooling, all of which this book will teach you.
 
@@ -220,8 +220,8 @@ Personal hardware. Run your code from your desk. Crash it without worrying about
 **Phase 2: Mini Swerve Bot (Chapters 27-34)**
 A shared team robot with real competition hardware: roboRIO, Kraken X60 motors with Talon FX motor controllers, CANcoder absolute encoders, a Pigeon 2 gyro, and a camera. This is where you graduate to the full FRC hardware stack, learn swerve drive kinematics, and add vision-based pose estimation.
 
-**Phase 3: Competition Robot (Chapters 35-40)**
-Your actual competition robot. The skills from Phases 1 and 2 transfer directly. Phase 3 adds mechanisms, full autonomous routines, pneumatics, and competition-day process.
+**Phase 3: Competition Robot (Chapters 35-39)**
+Your actual competition robot. The skills from Phases 1 and 2 transfer directly. Phase 3 adds mechanisms, full autonomous routines, pneumatics, match logs, and competition tuning.
 
 > **The XRP is not a toy**
 > 
@@ -254,9 +254,9 @@ By Chapter 26, the Explorer will be a full command-based robot program with Adva
 
 Swerve drive is the gold standard for FRC mobility: each wheel can rotate independently, letting the robot strafe sideways, spin in place, and follow precise field-relative paths. In Section VI, you'll program a full swerve drivetrain from scratch, add PathPlanner for autonomous path following, characterize the motors with SysId, and fuse AprilTag vision measurements into the pose estimator.
 
-### Competition Bot (Chapters 35-40)
+### Competition Bot (Chapters 35-39)
 
-The final phase brings everything together on your team's actual competition robot. You'll add mechanism subsystems, full field autonomous routines with event markers, pneumatics control, and the competition-day deployment process that real teams use at regionals and championships.
+The final phase brings everything together on your team's actual competition robot. You'll add mechanism subsystems, full field autonomous routines with event markers, pneumatics control, and the match logging and tuning habits that real teams rely on at regionals and championships.
 
 ### One Glimpse of Real Code
 

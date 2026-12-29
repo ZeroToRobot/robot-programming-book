@@ -40,7 +40,7 @@ Here are the capstone's acceptance criteria. Read them now; Section 26.10 ends w
 
 > **"Done" is a list, not a feeling**
 >
-> Every team has a robot that "basically works." Basically works means it worked once, while someone watched, and nobody wrote down how. A list of checks makes "done" something you can prove to a mentor, a teammate, or yourself next month. You will see the same idea on a bigger scale in Chapter 40, where the competition-day checklist decides whether code is allowed onto the robot at all.
+> Every team has a robot that "basically works." Basically works means it worked once, while someone watched, and nobody wrote down how. A list of checks makes "done" something you can prove to a mentor, a teammate, or yourself next month. At a competition, the same kind of list can decide whether code is allowed onto the robot at all.
 
 ### Who does what
 
@@ -1142,7 +1142,7 @@ git commit -m "Ch26: Tuned Park kP and the wall gap on our floor" -m "Co-authore
 
 A **release** is a version of your code that you are willing to stand behind: a specific commit, with a name, that you have proved works, and that anyone can get back exactly, any time. Until now, the Explorer has only had "whatever is on `main` right now," which changes every time anyone merges anything. A release does not change.
 
-Why does that matter for a robot? Picture a competition. Your robot won its morning matches. At lunch, someone merges "a small fix." In the afternoon, autonomous misses every time. What was on the robot this morning? If the morning's code was a release, the answer is one command away. If not, it is a guessing game. Chapter 40 builds a full release process for competition. This section is the first, small version of it.
+Why does that matter for a robot? Picture a competition. Your robot won its morning matches. At lunch, someone merges "a small fix." In the afternoon, autonomous misses every time. What was on the robot this morning? If the morning's code was a release, the answer is one command away. If not, it is a guessing game. This section walks you through a small release process, and the same steps work for a competition robot.
 
 Three things need to change before the Explorer can be released.
 

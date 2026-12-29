@@ -1340,7 +1340,7 @@ Section 25.12 previewed this, and now it is real: the Mini Swerve's program writ
 
 Every run with a USB stick in the roboRIO writes an `akit_` file to a `logs` folder on the stick. When a run starts, RioLog shows AdvantageKit's line `[AdvantageKit] Logging to "/U/logs/..."` with the file name. `/U` is the roboRIO's name for the USB stick, the way `C:` is a drive name on Windows.
 
-If there is no stick, or it is not formatted FAT32, the robot still runs, and the Driver Station shows AdvantageKit's error, `[AdvantageKit] Failed to open output log file.`: the `catch` from Section 27.10, doing its job. The run is not logged. Make "is the stick in?" part of your team's routine every time the robot is powered on, along with "is the battery charged?" Chapter 40's competition checklist will make it formal.
+If there is no stick, or it is not formatted FAT32, the robot still runs, and the Driver Station shows AdvantageKit's error, `[AdvantageKit] Failed to open output log file.`: the `catch` from Section 27.10, doing its job. The run is not logged. Make "is the stick in?" part of your team's routine every time the robot is powered on, along with "is the battery charged?"
 
 > **Do not pull the stick while the robot is on**
 >

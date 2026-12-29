@@ -1346,7 +1346,6 @@ A test written this way is called a **regression test**, and it is why mature te
 - **Chapter 24** makes `FollowLine`'s gains live-tunable from the dashboard. The tests use `SIDE_ERROR` and `SEARCH_MAX_DEGREES` by name, so they follow along with any value you choose.
 - **Chapter 26**, the capstone, tags a release of the Explorer. A release with a red X is not a release.
 - **Chapters 27 to 34** bring a new robot. Swerve math is much harder to get right than tank drive, and much harder to check on the floor: each swerve `Module` and the drive's kinematics get unit tests on fake IO layers as they are written (Chapters 28 and 29), exactly like `DrivetrainTest`.
-- **Chapter 40** makes a green CI run part of the competition-day release checklist.
 
 ---
 

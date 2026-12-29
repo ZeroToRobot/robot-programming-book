@@ -1442,7 +1442,7 @@ Everything in this chapter works the same way on a full-size FRC robot, with thr
 
 **Where the logs are.** A roboRIO runs your code on the robot, so its logs are written on the robot too. AdvantageKit's default `WPILOGWriter`, on a roboRIO, writes to a USB stick plugged into the roboRIO, in a folder named `logs` (`/U/logs`, in the roboRIO's own file names). The stick should be formatted **FAT32**. No stick, no logs: the most common way to lose a match's log is to forget the stick.
 
-**Getting them off.** In AdvantageScope, **File** > **Download Logs...** connects to the robot and copies its logs to your laptop. At a competition, that happens between matches, with a laptop on the robot's network. Chapter 40's competition checklist makes it a routine: after every match, download the log, and look at it before the next one.
+**Getting them off.** In AdvantageScope, **File** > **Download Logs...** connects to the robot and copies its logs to your laptop. At a competition, that happens between matches, with a laptop on the robot's network. Make it a routine: after every match, download the log, and look at it before the next one.
 
 **Replay as a habit, not a rescue.** The worst time to find out that replay does not work is after a match you need to understand. Replay breaks quietly, as you saw in Section 25.9: someone adds a sensor, reads it outside an IO layer, and nothing complains. Teams that rely on replay check it regularly: after any change that adds a sensor, a dashboard value, or a new kind of input, record a run on the simulator, replay it, and check in the Statistics tab that the outputs match. Two minutes, and you know your logs are still complete.
 

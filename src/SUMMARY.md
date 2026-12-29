@@ -75,7 +75,6 @@
 - [37. Pneumatics and Solenoids](section-7-competition/37-pneumatics-and-solenoids.md)
 - [38. AdvantageKit on the Competition Robot](section-7-competition/38-advantagekit-on-the-competition-robot.md)
 - [39. Full SysId and Competition Tuning](section-7-competition/39-full-sysid-and-competition-tuning.md)
-- [40. Competition Day Checklist and Release Process](section-7-competition/40-competition-day-checklist-and-release-process.md)
 
 ---
 

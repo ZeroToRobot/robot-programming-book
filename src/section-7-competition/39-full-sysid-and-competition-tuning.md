@@ -2434,7 +2434,7 @@ git push
 
 > **What comes next**
 >
-> Your robot is as fast as you dare. In the next chapter, you take it to a competition. What do you check before every match, who checks it, and which version of the code is on the robot? Chapter 40 is about the days when nobody has time to think, and about doing the thinking before.
+> Your robot is as fast as you dare, and you can say why. What comes next is a practice field, a drive team, and a season. The robot will change, and a number that was right in the shop will be wrong at an event. You know what to do then: measure, change one thing, and measure again.
 
 ---
 
@@ -2600,4 +2600,4 @@ Two pairs, or two people.
 
 ---
 
-*Next up, Chapter 40: Competition Day Checklist and Release Process. The robot is ready. Now make sure that the robot which drives onto the field is the one that you tested.*
+*This is the last chapter of the book. You started with a small XRP on a desk, and a program that drove forward and stopped. Now you have the code for a competition robot that can score on its own, that logs every match, and that has a reason behind every number. Take it to the field, and keep measuring. Good luck!*

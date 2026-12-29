@@ -1616,7 +1616,7 @@ All rules from Sections 35.13 and 37.10 still hold. For most of this section, th
 
 Look at the second line of your report. If it says "Uncommitted changes," then nobody can ever get back the code that played this match.
 
-Make it a rule for the team, starting today: **what drives onto a field is committed.** If you change a number in the queue, commit it in the queue. Chapter 40 turns this into a release process. The rule alone is worth more than any process.
+Make it a rule for the team, starting today: **what drives onto a field is committed.** If you change a number in the queue, commit it in the queue. This one rule is worth more than any complicated process.
 
 ### Step 2: A stick, and a match
 

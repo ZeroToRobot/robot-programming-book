@@ -43,7 +43,7 @@ This book progresses through three hardware phases.
 <h3>III. Autonomous, Control Theory, and Simulation</h3>
 <p>Encoder and timer auto, kinematics, odometry, PID control, SysId characterization, and simulation with AdvantageKit IO layers.</p>
 <div class="section-card-tags"><span class="hw-tag hw-tag--xrp">XRP</span></div>
-<div class="section-chapters">6 chapters</div>
+<div class="section-chapters">7 chapters</div>
 </div>
 
 <div class="section-card section-card">
@@ -69,9 +69,9 @@ This book progresses through three hardware phases.
 
 <div class="section-card section-card">
 <h3>VII. Mechanisms, Full Auto, and Competition Systems</h3>
-<p>Arms, elevators, pneumatics, full-field autonomous with event markers, AdvantageKit match logging, and competition day process.</p>
+<p>Arms, elevators, pneumatics, full-field autonomous with event markers, AdvantageKit match logging, and competition tuning.</p>
 <div class="section-card-tags"><span class="hw-tag hw-tag--competition">Competition</span></div>
-<div class="section-chapters">6 chapters</div>
+<div class="section-chapters">5 chapters</div>
 </div>
 
 <div class="section-card section-card">
