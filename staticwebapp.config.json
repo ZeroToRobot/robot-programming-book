@@ -1,52 +1,15 @@
 {
-  "platform": {
-    "apiRuntime": "node:20"
-  },
-  "auth": {
-    "rolesSource": "/api/GetRoles",
-    "identityProviders": {
-      "customOpenIdConnectProviders": {
-        "google": {
-          "registration": {
-            "clientIdSettingName": "GOOGLE_CLIENT_ID",
-            "clientCredential": {
-              "clientSecretSettingName": "GOOGLE_CLIENT_SECRET"
-            },
-            "openIdConnectConfiguration": {
-              "wellKnownOpenIdConfiguration": "https://accounts.google.com/.well-known/openid-configuration"
-            }
-          },
-          "login": {
-            "nameClaimType": "email",
-            "scopes": ["openid", "profile", "email"]
-          }
-        }
-      }
-    }
-  },
   "routes": [
-    { "route": "/login", "rewrite": "/login.html", "allowedRoles": ["anonymous", "authenticated"] },
-    { "route": "/login.html", "allowedRoles": ["anonymous", "authenticated"] },
-    { "route": "/welcome", "rewrite": "/welcome.html", "allowedRoles": ["authenticated"] },
-    { "route": "/not-yet", "rewrite": "/not-yet.html", "allowedRoles": ["authenticated"] },
-    { "route": "/not-yet.html", "allowedRoles": ["authenticated"] },
-    { "route": "/favicon-*", "allowedRoles": ["anonymous", "authenticated"] },
-    { "route": "/admin", "rewrite": "/admin.html", "allowedRoles": ["admin"] },
-    { "route": "/admin.html", "allowedRoles": ["admin"] },
-    { "route": "/.auth/*", "allowedRoles": ["anonymous", "authenticated"] },
-    { "route": "/api/ListUsers", "allowedRoles": ["admin"] },
-    { "route": "/api/*", "allowedRoles": ["authenticated"] },
-    { "route": "/*", "allowedRoles": ["reader"] }
+    { "route": "/login", "redirect": "/", "statusCode": 302 },
+    { "route": "/login.html", "redirect": "/", "statusCode": 302 },
+    { "route": "/welcome", "redirect": "/", "statusCode": 302 },
+    { "route": "/welcome.html", "redirect": "/", "statusCode": 302 },
+    { "route": "/not-yet", "redirect": "/", "statusCode": 302 },
+    { "route": "/not-yet.html", "redirect": "/", "statusCode": 302 },
+    { "route": "/admin", "redirect": "/", "statusCode": 302 },
+    { "route": "/admin.html", "redirect": "/", "statusCode": 302 }
   ],
   "responseOverrides": {
-    "401": {
-      "statusCode": 302,
-      "redirect": "/login"
-    },
-    "403": {
-      "statusCode": 302,
-      "redirect": "/not-yet"
-    },
     "404": {
       "rewrite": "/404.html"
     }
