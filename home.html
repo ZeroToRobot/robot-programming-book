@@ -112,11 +112,11 @@
     #start .cta { margin-top: 28px; }
 
     footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.93rem; padding-block: 28px 44px; }
-    footer p { max-width: 80ch; }
 
     @media (max-width: 860px) {
       header .link { display: none; }
       .hero .wrap, .split { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+      footer .split { gap: 14px; }
       .hero img { max-width: 240px; transform: none; margin-inline: 0; }
       .cols, .four { grid-template-columns: minmax(0, 1fr); gap: 26px; }
       .robots article { max-width: 560px; }
@@ -285,9 +285,9 @@
   </main>
 
   <footer>
-    <div class="wrap">
+    <div class="wrap split">
       <p>Written for FIRST Robotics Competition (FRC) programming. An independent effort, not affiliated with, endorsed by, or associated with FIRST, WPI, or any other organization.</p>
-      <p style="margin-top:12px">The book is shared under the <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 license</a>, and its code samples under the <a href="https://github.com/ZeroToRobot/robot-programming-book/blob/main/LICENSE-CODE">MIT License</a>. This site uses Google Analytics: <a href="/privacy.html">how it counts visits</a>.</p>
+      <p>The book is shared under the <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 license</a>, and its code samples under the <a href="https://github.com/ZeroToRobot/robot-programming-book/blob/main/LICENSE-CODE">MIT License</a>. This site uses Google Analytics: <a href="/privacy.html">how it counts visits</a>.</p>
     </div>
   </footer>
 
