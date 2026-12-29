@@ -88,6 +88,9 @@ This book progresses through three hardware phases.
 <strong>Open Source</strong> Free resource for FRC students worldwide. To contribute, suggest a topic, or report an error, email author <a href="mailto:doshidev@gmail.com">doshidev@gmail.com</a>
 </div>
 <div class="cover-footer-item">
+<strong>License</strong>: <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0</a>, with code samples under the <a href="https://github.com/ZeroToRobot/robot-programming-book/blob/main/LICENSE-CODE">MIT License</a>. Teams may <a href="https://github.com/ZeroToRobot/robot-programming-book">fork the book</a> and make their own version. <strong>Privacy</strong>: <a href="/privacy.html">how this site counts visits</a>.
+</div>
+<div class="cover-footer-item">
 <strong>Disclaimer</strong>: Written for FIRST Robotics Competition (FRC) programming only. Not affiliated with, endorsed by, or associated with FIRST, WPI, or any other organization. An independent effort to create open source educational material for students across the world.
 </div>
 </div>

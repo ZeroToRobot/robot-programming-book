@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robot Programming Book: learn FRC programming in Java</title>
+  <meta name="description" content="A free, hands-on book that teaches FRC students to program robots in Java with WPILib, from the first line of code to a season-ready robot. No experience needed.">
+  <link rel="canonical" href="https://robotprogrammingbook.com/">
+  <link rel="icon" href="/favicon-8114d1fc.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://robotprogrammingbook.com/">
+  <meta property="og:title" content="Robot Programming Book">
+  <meta property="og:description" content="Learn to program competition robots in Java, from your first line of code to a season-ready robot.">
+  <meta property="og:image" content="https://robotprogrammingbook.com/home-assets/link-preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070b13; --band: #0c1322; --panel: #121b2d; --line: #263349;
+      --ink: #eef2f8; --soft: #c3ccda; --muted: #9dabc0;
+      --blue: #2f6fe6; --red: #e5202f;
+      --xrp: #35c6d6; --swerve: #f0b23c; --comp: #b79af5;
+    }
+    * { box-sizing: border-box; min-width: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body { margin: 0; background: var(--bg); color: var(--ink); overflow-x: clip;
+      font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    img { max-width: 100%; height: auto; }
+    a { color: #9dbdff; text-underline-offset: 3px; }
+    a:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px solid #7fa8ff; outline-offset: 3px; border-radius: 8px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding-inline: max(20px, 4vw); }
+    section { padding-block: clamp(56px, 8vw, 96px); }
+    .band { background: var(--band); }
+    h1, h2, h3 { line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; margin: 0; }
+    h1 { font-size: clamp(2.3rem, 5.6vw, 3.7rem); font-weight: 800; }
+    h2 { font-size: clamp(1.7rem, 3.6vw, 2.4rem); font-weight: 800; }
+    h3 { font-size: 1.2rem; }
+    p { margin: 0; }
+    .lead { color: var(--soft); max-width: 60ch; margin-top: 14px; }
+
+    header { position: sticky; top: 0; z-index: 5; background: rgba(7, 11, 19, 0.94); border-bottom: 1px solid var(--line); }
+    header .wrap { display: flex; align-items: center; gap: 26px; min-height: 64px; }
+    header a { color: var(--soft); text-decoration: none; font-size: 0.95rem; }
+    header a:hover { color: #fff; }
+    header .name { color: var(--ink); font-weight: 750; font-size: 1.02rem; margin-right: auto; }
+    header .btn { color: #fff; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 10px 22px;
+      border-radius: 12px; border: 1px solid transparent; font-weight: 700; text-decoration: none; }
+    .btn.main { background: #2563d9; color: #fff; }
+    .btn.main:hover { background: #3a78ee; }
+    .btn.ghost { border-color: #4a5a75; color: var(--ink); }
+    .btn.ghost:hover { border-color: #8ea3c6; }
+    header .btn { min-height: 44px; padding: 6px 18px; font-size: 0.95rem; }
+
+    .hero { background:
+        radial-gradient(900px 600px at 78% 0%, #17294d 0%, transparent 65%),
+        radial-gradient(700px 520px at 100% 100%, #2e1020 0%, transparent 60%); }
+    .hero .wrap { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 64px; align-items: center; }
+    .hero .lead { font-size: 1.18rem; margin-top: 20px; max-width: 44ch; }
+    .hero img { display: block; width: 100%; max-width: 360px; margin-inline: auto; border-radius: 10px; border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 30px 70px rgba(0,0,0,.65); transform: perspective(1400px) rotateY(-7deg) rotateX(1.5deg); }
+    .rule { display: flex; gap: 6px; margin: 28px 0; }
+    .rule i { height: 4px; border-radius: 3px; width: 46px; background: var(--blue); }
+    .rule i + i { width: 16px; background: #fff; }
+    .rule i + i + i { width: 30px; background: var(--red); }
+    .cta { display: flex; flex-wrap: wrap; gap: 14px; }
+    .fine { color: var(--muted); font-size: 0.95rem; margin-top: 18px; }
+
+    .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 40px; }
+    .cols p { color: var(--soft); margin-top: 8px; }
+
+    .four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 64px; }
+
+    .robots article { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+    .robots { gap: 22px; }
+    .robots svg { display: block; width: 100%; max-height: 220px; background: #0a101c; }
+    .robots div { padding: 22px 24px 26px; }
+    .robots .span { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
+    .body { fill: #1f2d47; stroke: #6f86ad; stroke-width: 2; }
+    .part2 { fill: #33466a; stroke: #8ea3c6; stroke-width: 1.5; }
+    .wheel { fill: #05080e; stroke: #8ea3c6; stroke-width: 2; }
+    .eye { fill: #dfe8f7; } .bump { fill: var(--red); } .ball { fill: #f39a1e; }
+    .line { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .thick { stroke-width: 9; } .pale { stroke: #8ea3c6; }
+    .xrpc { stroke: var(--xrp); } .swc { stroke: var(--swerve); } .cc { stroke: var(--comp); }
+
+    .parts { margin-top: 36px; border-top: 1px solid var(--line); }
+    .part { border-bottom: 1px solid var(--line); }
+    summary { display: grid; grid-template-columns: 52px minmax(0, 1fr) 150px 20px; gap: 18px; align-items: center; padding: 20px 6px; cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: ""; width: 9px; height: 9px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+    details[open] summary::after { transform: rotate(225deg); }
+    summary:hover { background: rgba(255,255,255,.03); }
+    .num { color: var(--muted); font-weight: 700; font-size: 1.15rem; }
+    .what strong { display: block; font-size: 1.12rem; line-height: 1.3; }
+    .what span { color: var(--soft); font-size: 0.97rem; }
+    .meta { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; color: var(--muted); font-size: 0.92rem; }
+    .tag { font-weight: 700; } .tag.xrp { color: var(--xrp); } .tag.swerve { color: var(--swerve); } .tag.comp { color: var(--comp); }
+    .part ol { margin: 0; padding: 0 6px 24px 108px; columns: 2; column-gap: 40px; color: var(--soft); }
+    .part li { break-inside: avoid; padding: 3px 0 3px 4px; }
+    .part li a { color: var(--soft); text-decoration-color: #4a5a75; }
+    .part li a:hover { color: #fff; }
+    .part li::marker { color: var(--muted); }
+
+    .split { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 64px; align-items: start; }
+    dl { margin: 0; } dl > div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 20px; padding: 15px 0; border-top: 1px solid var(--line); }
+    dl > div:last-child { border-bottom: 1px solid var(--line); }
+    dt { font-weight: 700; } dd { margin: 0; color: var(--soft); }
+
+    #start { background: radial-gradient(800px 500px at 15% 0%, #193261 0%, transparent 70%), radial-gradient(700px 460px at 95% 100%, #35101d 0%, transparent 65%), var(--band); }
+    #start .cta { margin-top: 28px; }
+
+    footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.93rem; padding-block: 28px 44px; }
+    footer p { max-width: 80ch; }
+
+    @media (max-width: 860px) {
+      header .link { display: none; }
+      .hero .wrap, .split { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+      .hero img { max-width: 240px; transform: none; margin-inline: 0; }
+      .cols, .four { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+      .robots article { max-width: 560px; }
+      summary { grid-template-columns: 34px minmax(0, 1fr) 16px; gap: 6px 12px; }
+      .meta { grid-column: 2; grid-row: 2; flex-direction: row; gap: 14px; }
+      summary::after { grid-column: 3; grid-row: 1; }
+      .part ol { columns: 1; padding-left: 78px; }
+    }
+    @media (max-width: 480px) {
+      dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+      .cta .btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="name" href="#top">Robot Programming Book</a>
+      <a class="link" href="#robots">Robots</a>
+      <a class="link" href="#inside">What's inside</a>
+      <a class="link" href="#need">What you need</a>
+      <a class="btn main" href="/section-1-foundations/01-what-is-frc-programming.html">Start reading</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Learn to program competition robots.</h1>
+          <p class="lead">A free, hands-on book for FRC students. Start with your first line of Java and finish with a robot that is ready for a season.</p>
+          <div class="rule"><i></i><i></i><i></i></div>
+          <div class="cta">
+            <a class="btn main" href="/section-1-foundations/01-what-is-frc-programming.html">Start reading</a>
+            <a class="btn ghost" href="#inside">See what's inside</a>
+          </div>
+          <p class="fine">Java and WPILib. 39 chapters. Three robots.</p>
+        </div>
+        <img src="home-assets/book-cover.jpg" width="820" height="1159" alt="Robot Programming Book cover, by Devang Doshi">
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <h2>You don't need to know how to code</h2>
+        <p class="lead">Chapter 1 assumes you have never written a program. Each chapter builds on the one before it.</p>
+        <div class="cols four">
+          <div><h3>Students new to programming</h3><p>You want to write robot code and don't know where to start. Start at Chapter 1.</p></div>
+          <div><h3>New members of a programming team</h3><p>You've seen the team's code and want to understand it. Learn the same tools and patterns on a robot of your own first.</p></div>
+          <div><h3>Mentors</h3><p>You need a path to hand to students. The chapters come in order, with exercises that students submit through GitHub.</p></div>
+          <div><h3>FRC and FTC teams</h3><p>You want your own curriculum. <a href="https://github.com/ZeroToRobot/robot-programming-book">Fork the book on GitHub</a>, keep what fits, and change the rest for your team and your robot. Credit the original and share yours the same way.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="robots">
+      <div class="wrap">
+        <h2>One book, three robots</h2>
+        <p class="lead">You begin on a small robot that is safe to crash, then carry the same ideas to bigger ones.</p>
+        <div class="cols robots">
+          <article><svg viewBox="0 0 240 200" role="img" aria-label="Top view of a small two-wheeled robot with a distance sensor on the front">
+<rect x="82" y="62" width="76" height="92" rx="12" class="body"/><rect x="66" y="86" width="13" height="44" rx="5" class="wheel"/><rect x="161" y="86" width="13" height="44" rx="5" class="wheel"/>
+<rect x="100" y="52" width="40" height="13" rx="4" class="part2"/><circle cx="110" cy="58.5" r="4.5" class="eye"/><circle cx="130" cy="58.5" r="4.5" class="eye"/>
+<rect x="98" y="82" width="44" height="30" rx="4" class="part2"/><circle cx="120" cy="138" r="6" class="part2"/><path d="M104 42q16-12 32 0M96 32q24-18 48 0" class="line xrpc"/></svg><div><h3>XRP</h3><p class="span">Chapters 1 to 26</p><p>A small, affordable robot you can run from your desk. By the end it drives an obstacle course by itself.</p></div></article>
+          <article><svg viewBox="0 0 240 200" role="img" aria-label="Top view of a square robot with four steerable wheels, all turned the same way">
+<rect x="46" y="26" width="148" height="148" rx="12" class="body"/><g transform="translate(72 52) rotate(28)"><circle r="19" class="part2"/><rect x="-6" y="-15" width="12" height="30" rx="4" class="wheel"/></g><g transform="translate(168 52) rotate(28)"><circle r="19" class="part2"/><rect x="-6" y="-15" width="12" height="30" rx="4" class="wheel"/></g><g transform="translate(72 148) rotate(28)"><circle r="19" class="part2"/><rect x="-6" y="-15" width="12" height="30" rx="4" class="wheel"/></g><g transform="translate(168 148) rotate(28)"><circle r="19" class="part2"/><rect x="-6" y="-15" width="12" height="30" rx="4" class="wheel"/></g><rect x="100" y="80" width="40" height="40" rx="5" class="part2"/><path d="M120 108V92m-6 6 6-7 6 7" class="line swc"/>
+<path d="M196 46l22-41M208 11l10-6 1 12" class="line swc"/></svg><div><h3>Mini Swerve</h3><p class="span">Chapters 27 to 34</p><p>A shared team robot with real FRC hardware. Its four steerable wheels let it drive in any direction, and its camera helps it find its place on the field.</p></div></article>
+          <article><svg viewBox="0 0 240 200" role="img" aria-label="Side view of a competition robot with an elevator, an arm and a roller intake">
+<rect x="46" y="140" width="136" height="24" rx="6" class="body"/><circle cx="68" cy="170" r="14" class="wheel"/><circle cx="160" cy="170" r="14" class="wheel"/>
+<rect x="40" y="148" width="148" height="12" rx="5" class="bump"/><path d="M84 140V28M108 140V28M84 28h24M84 66h24M84 104h24" class="line pale"/><rect x="80" y="58" width="32" height="24" rx="4" class="part2"/>
+<path d="M100 70 164 42" class="line cc thick"/><circle cx="100" cy="70" r="6" class="eye"/><circle cx="172" cy="32" r="9" class="part2"/><circle cx="180" cy="52" r="9" class="part2"/><circle cx="197" cy="37" r="10" class="ball"/></svg><div><h3>Competition Bot</h3><p class="span">Chapters 35 to 39</p><p>A full-size robot with an elevator, an arm and an intake. You program it to play a whole match and tune it like a team would.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="inside" class="band">
+      <div class="wrap">
+        <h2>What's inside</h2>
+        <p class="lead">Seven sections, 39 chapters. Open a section, then pick any chapter.</p>
+        <div class="parts">
+      <details class="part">
+        <summary><span class="num">I</span><span class="what"><strong>Foundations</strong><span>Tools, Java and Git. Variables, robot structure, conditionals, loops and methods.</span></span><span class="meta"><span class="tag xrp">XRP</span><span>6 chapters</span></span></summary>
+        <ol><li value="1"><a href="/section-1-foundations/01-what-is-frc-programming.html">What is FRC Programming?</a></li><li value="2"><a href="/section-1-foundations/02-setting-up-your-environment.html">Setting Up Your Environment</a></li><li value="3"><a href="/section-1-foundations/03-git-and-github.html">Git and GitHub: Your Coding Notebook</a></li><li value="4"><a href="/section-1-foundations/04-your-first-java-program.html">Your First Java Program</a></li><li value="5"><a href="/section-1-foundations/05-how-a-robot-program-is-structured.html">How a Robot Program Is Structured</a></li><li value="6"><a href="/section-1-foundations/06-conditionals-loops-and-methods.html">Conditionals, Loops, and Methods</a></li></ol>
+      </details>
+      <details class="part">
+        <summary><span class="num">II</span><span class="what"><strong>Driving, Sensing, and Real Hardware</strong><span>Classes and objects, controller input, every XRP sensor, debugging with Git history, and a merge conflict lab.</span></span><span class="meta"><span class="tag xrp">XRP</span><span>5 chapters</span></span></summary>
+        <ol><li value="7"><a href="/section-2-driving-sensing/07-classes-objects-and-the-xrp-hardware-layer.html">Classes, Objects, and the XRP Hardware Layer</a></li><li value="8"><a href="/section-2-driving-sensing/08-controller-input-and-teleop-drive.html">Controller Input and Teleop Drive</a></li><li value="9"><a href="/section-2-driving-sensing/09-all-the-xrp-sensors.html">All the XRP Sensors</a></li><li value="10"><a href="/section-2-driving-sensing/10-debugging-error-messages-and-git-archaeology.html">Debugging, Error Messages, and Git Archaeology</a></li><li value="11"><a href="/section-2-driving-sensing/11-collaboration-and-merge-conflicts.html">Collaboration and Merge Conflicts</a></li></ol>
+      </details>
+      <details class="part">
+        <summary><span class="num">III</span><span class="what"><strong>Autonomous, Control Theory, and Simulation</strong><span>Driving by timer and encoder, kinematics, odometry, PID control, SysId, and a simulated robot.</span></span><span class="meta"><span class="tag xrp">XRP</span><span>7 chapters</span></span></summary>
+        <ol><li value="12"><a href="/section-3-autonomous-control/12-timer-and-encoder-autonomous.html">Timer and Encoder Autonomous</a></li><li value="13"><a href="/section-3-autonomous-control/13-kinematics-how-movement-is-calculated.html">Kinematics: How Movement Is Calculated</a></li><li value="14"><a href="/section-3-autonomous-control/14-odometry-knowing-where-you-are.html">Odometry: Knowing Where You Are</a></li><li value="15"><a href="/section-3-autonomous-control/15-pid-control-making-the-robot-accurate.html">PID Control: Making the Robot Accurate</a></li><li value="16"><a href="/section-3-autonomous-control/16-sysid-characterization-on-the-xrp.html">SysId Characterization on the XRP</a></li><li value="17"><a href="/section-3-autonomous-control/17-advantagekit-and-the-io-layer.html">AdvantageKit and the IO Layer</a></li><li value="18"><a href="/section-3-autonomous-control/18-simulating-the-xrp.html">Simulating the XRP</a></li></ol>
+      </details>
+      <details class="part">
+        <summary><span class="num">IV</span><span class="what"><strong>Command-Based Programming</strong><span>Subsystems, commands, button bindings, state machines, unit tests and live tuning.</span></span><span class="meta"><span class="tag xrp">XRP</span><span>6 chapters</span></span></summary>
+        <ol><li value="19"><a href="/section-4-command-based/19-why-command-based.html">Why Command-Based?</a></li><li value="20"><a href="/section-4-command-based/20-subsystems-and-commands-on-the-xrp.html">Subsystems and Commands on the XRP</a></li><li value="21"><a href="/section-4-command-based/21-button-bindings-robotcontainer-and-command-groups.html">Button Bindings, RobotContainer, and Command Groups</a></li><li value="22"><a href="/section-4-command-based/22-state-machines.html">State Machines</a></li><li value="23"><a href="/section-4-command-based/23-unit-testing-robot-code.html">Unit Testing Robot Code</a></li><li value="24"><a href="/section-4-command-based/24-smartdashboard-shuffleboard-and-live-tuning.html">Live Tuning and the Autonomous Chooser</a></li></ol>
+      </details>
+      <details class="part">
+        <summary><span class="num">V</span><span class="what"><strong>AdvantageKit Deep Dive and XRP Capstone</strong><span>Recording and replaying logs, then one project that brings every XRP skill together.</span></span><span class="meta"><span class="tag xrp">XRP</span><span>2 chapters</span></span></summary>
+        <ol><li value="25"><a href="/section-5-advantagekit-capstone/25-advantagescope-visualizing-and-replaying-logs.html">AdvantageScope: Visualizing and Replaying Logs</a></li><li value="26"><a href="/section-5-advantagekit-capstone/26-xrp-capstone-project.html">XRP Capstone Project</a></li></ol>
+      </details>
+      <details class="part">
+        <summary><span class="num">VI</span><span class="what"><strong>Real Hardware, Swerve Drive, and Vision</strong><span>The roboRIO and CAN bus, swerve math, field-oriented drive, PathPlanner, and AprilTag vision.</span></span><span class="meta"><span class="tag swerve">Mini Swerve</span><span>8 chapters</span></span></summary>
+        <ol><li value="27"><a href="/section-6-mini-swerve/27-from-xrp-to-roborio.html">From XRP to roboRIO</a></li><li value="28"><a href="/section-6-mini-swerve/28-can-bus-and-real-motor-controllers.html">CAN Bus and Real Motor Controllers</a></li><li value="29"><a href="/section-6-mini-swerve/29-swerve-kinematics.html">Swerve Kinematics</a></li><li value="30"><a href="/section-6-mini-swerve/30-swerve-teleop-and-field-oriented-drive.html">Swerve Teleop and Field-Oriented Drive</a></li><li value="31"><a href="/section-6-mini-swerve/31-swerve-odometry-and-pose-estimation.html">Swerve Odometry and Pose Estimation</a></li><li value="32"><a href="/section-6-mini-swerve/32-path-following-with-pathplanner.html">Path Following with PathPlanner</a></li><li value="33"><a href="/section-6-mini-swerve/33-sysid-on-the-mini-swerve.html">SysId on the Mini Swerve</a></li><li value="34"><a href="/section-6-mini-swerve/34-vision-apriltags-auto-align-and-pose-fusion.html">Vision: AprilTags, Auto-Align, and Pose Fusion</a></li></ol>
+      </details>
+      <details class="part">
+        <summary><span class="num">VII</span><span class="what"><strong>Mechanisms, Full Auto, and Competition Systems</strong><span>Elevators, arms and pneumatics, full-field autonomous, match logs and competition tuning.</span></span><span class="meta"><span class="tag comp">Competition Bot</span><span>5 chapters</span></span></summary>
+        <ol><li value="35"><a href="/section-7-competition/35-mechanisms-and-subsystems.html">Mechanisms and Subsystems</a></li><li value="36"><a href="/section-7-competition/36-full-field-auto-routines.html">Full Field Auto Routines</a></li><li value="37"><a href="/section-7-competition/37-pneumatics-and-solenoids.html">Pneumatics and Solenoids</a></li><li value="38"><a href="/section-7-competition/38-advantagekit-on-the-competition-robot.html">AdvantageKit on the Competition Robot</a></li><li value="39"><a href="/section-7-competition/39-full-sysid-and-competition-tuning.html">Full SysId and Competition Tuning</a></li></ol>
+      </details>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap split">
+        <div>
+          <h2>You learn by building</h2>
+          <p class="lead">Every idea starts with a robot problem, then the code that solves it. Exercises at the end of each chapter put it to work.</p>
+        </div>
+        <dl>
+          <div><dt>Practice</dt><dd>Try one new idea by itself, in code or on the robot.</dd></div>
+          <div><dt>Build</dt><dd>Add a working feature to the robot program you are growing.</dd></div>
+          <div><dt>Git</dt><dd>Save, share and review your code the way teams do.</dd></div>
+          <div><dt>Reflect</dt><dd>Read some code and explain in writing why it works.</dd></div>
+          <div><dt>Collab</dt><dd>Work with a partner or a small group, merge conflicts included.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="need" class="band">
+      <div class="wrap split">
+        <div>
+          <h2>What you need to start</h2>
+          <p class="lead">This covers Chapters 1 to 26. The last two robots are ones you share with a team. The software is free, and Chapter 2 walks you through installing it.</p>
+        </div>
+        <dl>
+          <div><dt>Computer</dt><dd>Windows 10 or 11 (64-bit), macOS 13.3 or later, or Ubuntu 22.04 or later</dd></div>
+          <div><dt>XRP robot</dt><dd>It goes together without tools or soldering</dd></div>
+          <div><dt>Controller</dt><dd>An Xbox One or Xbox Series controller</dd></div>
+          <div><dt>Small parts</dt><dd>A USB data cable and four AA batteries</dd></div>
+          <div><dt>Experience</dt><dd>None</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="start">
+      <div class="wrap">
+        <h2>Start with Chapter 1</h2>
+        <p class="lead">The whole book is free and open. You don't need an account, and you can read Chapter 1 before you have a robot.</p>
+        <div class="cta">
+          <a class="btn main" href="/section-1-foundations/01-what-is-frc-programming.html">Start reading</a>
+          <a class="btn ghost" href="/cover.html">Open the book's contents</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap split">
+        <h2>About the author</h2>
+        <div>
+          <p>Devang Doshi is a programming mentor for an FRC team. Students there learn from this book at their own pace, on real robots, with mentors on hand to answer questions.</p>
+          <p style="margin-top:14px"><a href="https://www.linkedin.com/in/doshidev" target="_blank" rel="noopener">Devang Doshi on LinkedIn</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Written for FIRST Robotics Competition (FRC) programming. An independent effort, not affiliated with, endorsed by, or associated with FIRST, WPI, or any other organization.</p>
+      <p style="margin-top:12px">The book is shared under the <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 license</a>, and its code samples under the <a href="https://github.com/ZeroToRobot/robot-programming-book/blob/main/LICENSE-CODE">MIT License</a>. This site uses Google Analytics: <a href="/privacy.html">how it counts visits</a>.</p>
+    </div>
+  </footer>
+
+  <script src="home-assets/analytics.js"></script>
+</body>
+</html>

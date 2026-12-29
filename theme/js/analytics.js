@@ -1,27 +1,31 @@
+// Google Analytics 4, used on the book's pages and on the home page.
+// The deploy workflow copies this file to home-assets/ for home.html.
+// Forking the book? Replace the ID with your own, or remove this script.
 (function () {
-  var GA4_ID = 'G-YMWELTRJ0W';       // Replace with your GA4 Measurement ID
-  var CLARITY_ID = 'weiun0cwrv';     // Replace with your Clarity Project ID
+  var GA4_ID = 'G-YMWELTRJ0W';
 
-  // ── Google Analytics 4 ──────────────────────────────────
+  // Countries where analytics cookies need the reader's consent (EEA, UK, Switzerland).
+  // We don't ask, so no cookies are set there.
+  var CONSENT_REGIONS = [
+    'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT',
+    'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE',
+    'IS', 'LI', 'NO', 'GB', 'CH'
+  ];
+
   window.dataLayer = window.dataLayer || [];
   function gtag() { dataLayer.push(arguments); }
+
+  gtag('consent', 'default', { analytics_storage: 'denied', region: CONSENT_REGIONS });
+  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+
   gtag('js', new Date());
   gtag('config', GA4_ID, {
-    page_title: document.title,
-    page_location: window.location.href,
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
   });
 
-  var gaScript = document.createElement('script');
-  gaScript.async = true;
-  gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_ID;
-  document.head.appendChild(gaScript);
-
-  // ── Microsoft Clarity ────────────────────────────────────
-  (function (c, l, a, r, i, t, y) {
-    c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
-    t = l.createElement(r); t.async = 1;
-    t.src = 'https://www.clarity.ms/tag/' + i;
-    y = l.getElementsByTagName(r)[0];
-    y.parentNode.insertBefore(t, y);
-  })(window, document, 'clarity', 'script', CLARITY_ID);
+  var script = document.createElement('script');
+  script.async = true;
+  script.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_ID;
+  document.head.appendChild(script);
 })();

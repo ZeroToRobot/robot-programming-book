@@ -33,8 +33,13 @@ jobs:
       - name: Build book
         run: mdbook build
 
-      - name: Copy SWA config and auth pages into build output
-        run: cp staticwebapp.config.json login.html welcome.html not-yet.html admin.html book/
+      # home.html replaces mdBook's index.html, which is a copy of cover.html
+      - name: Add the home page and SWA config to the build output
+        run: |
+          cp staticwebapp.config.json privacy.html book/
+          cp home.html book/index.html
+          cp -r home-assets book/
+          cp theme/js/analytics.js book/home-assets/analytics.js
 
       # Azure SWA requires a GitHub OIDC id-token for deployment auth
       - name: Get GitHub OIDC token
@@ -54,8 +59,6 @@ jobs:
           app_location: "book"
           output_location: ""
           skip_app_build: true
-          # Managed Functions API (roles source + user store). Oryx builds this.
-          api_location: "api"
 
   close_pull_request:
     if: github.event_name == 'pull_request' && github.event.action == 'closed'
