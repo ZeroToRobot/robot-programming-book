@@ -1,5 +1,6 @@
 {
   "routes": [
+    { "route": "/api/*", "allowedRoles": ["nobody"] },
     { "route": "/login", "redirect": "/", "statusCode": 302 },
     { "route": "/login.html", "redirect": "/", "statusCode": 302 },
     { "route": "/welcome", "redirect": "/", "statusCode": 302 },
