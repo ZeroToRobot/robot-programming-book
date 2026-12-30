@@ -78,10 +78,6 @@
 
 ---
 
-# VIII. Appendices and Reference
+# VIII. Appendix
 
-- [A. Java Quick Reference](section-8-appendices/a-java-quick-reference.md)
-- [B. WPILib Class Reference](section-8-appendices/b-wpilib-class-reference.md)
-- [C. Git Command Reference](section-8-appendices/c-git-command-reference.md)
-- [D. Tuning and Troubleshooting Guide](section-8-appendices/d-tuning-and-troubleshooting-guide.md)
-- [E. XRP vs roboRIO API Mapping](section-8-appendices/e-xrp-vs-roborio-api-mapping.md)
+- [Appendix: Tuning and Troubleshooting Guide](section-8-appendices/d-tuning-and-troubleshooting-guide.md)

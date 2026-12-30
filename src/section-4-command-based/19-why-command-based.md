@@ -655,7 +655,7 @@ Command-based is not free, and it is worth being honest about that before you co
 
 - **More files.** One `Robot.java` becomes a `Robot`, a `RobotContainer`, a `Constants`, a subsystem or two, and a file per command. Each file is short and does one thing, but there are more of them to find.
 - **"Where does this run?"** In `TimedRobot` code, you can read `teleopPeriodic()` from top to bottom and know exactly what happens every loop. In command-based code, the loop is inside the scheduler, so you have to learn to think in commands: which ones are running, and what each one does. The Scheduler widget and AdvantageKit's logs (Chapter 25) help a lot.
-- **New ways to be confused.** "My command never ran" has a few classic causes: the scheduler's `run()` is missing, the robot is disabled, another command took its subsystem, or (Practice 5) the command was used inside another command and then scheduled on its own. You will learn them all, and Appendix D lists them.
+- **New ways to be confused.** "My command never ran" has a few classic causes: the scheduler's `run()` is missing, the robot is disabled, another command took its subsystem, or (Practice 5) the command was used inside another command and then scheduled on its own. You will learn them all, and the Tuning and Troubleshooting appendix lists them.
 
 Teams accept these costs because of what they buy: features that do not break each other, actions written once and reused everywhere, and cleanup that cannot be forgotten. On a robot with six subsystems and five programmers, that trade is not close.
 

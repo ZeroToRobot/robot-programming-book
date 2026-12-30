@@ -647,6 +647,7 @@ When you're done playing, you can either merge the branch (`git merge ch3-experi
 > - **GitHub Docs Quickstart**: [docs.github.com/en/get-started/quickstart](https://docs.github.com/en/get-started/quickstart) GitHub's official walkthrough of the basics
 > - **Oh My Git!** (free game): [ohmygit.org](https://ohmygit.org) an interactive game that teaches Git concepts visually; especially helpful if commits and branches still feel abstract
 > - **Git visual cheat sheet**: [ndpsoftware.com/git-cheatsheet.html](https://ndpsoftware.com/git-cheatsheet.html) shows where each command moves data between working tree, staging area, local repo, and remote
+> - **Official Git cheat sheet**: [git-scm.com/cheat-sheet.html](https://git-scm.com/cheat-sheet.html) a one-page list of the everyday commands, from the Git project itself
 > - **WPILib Git documentation**: [docs.wpilib.org/en/stable/docs/software/basic-programming/git-getting-started.html](https://docs.wpilib.org/en/stable/docs/software/basic-programming/git-getting-started.html) FRC-specific Git advice from the WPILib team
 
 ---

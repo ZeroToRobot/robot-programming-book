@@ -75,10 +75,10 @@ This book progresses through three hardware phases.
 </div>
 
 <div class="section-card section-card">
-<h3>VIII. Appendices and Reference</h3>
-<p>Java and WPILib quick references, Git command guide, troubleshooting tables, and an XRP-to-roboRIO API mapping.</p>
+<h3>VIII. Appendix</h3>
+<p>A tuning and troubleshooting guide for all three robots.</p>
 <div class="section-card-tags"><span class="hw-tag hw-tag--xrp">XRP</span><span class="hw-tag hw-tag--swerve">Swerve</span><span class="hw-tag hw-tag--competition">Competition</span></div>
-<div class="section-chapters">5 appendices</div>
+<div class="section-chapters">1 appendix</div>
 </div>
 
 </div>
